@@ -1,39 +1,32 @@
-/* Wolfpack.fm homepage: compact banner, 70/30 editorial + radio layout, then
-   Featured Artist. Every rule is scoped to .wp-home (or a wp- class) so the
-   Radio, Stories and Artists pages are untouched. Square corners everywhere. */
+/* Wolfpack.fm homepage, matched to ui_ref/wolfpac-ref.png (measured at a
+   1586px-wide window). Everything is scoped to .wp-home / wp- classes so other
+   pages are untouched. Square corners everywhere. */
 
 .wp-home {
-  /* One fluid content width shared by every homepage section, interpolated
-     between these viewport -> content points:
-       1280 -> 1080, 1440 -> 1180, 1920 -> 1440, 2560 -> 1720 (capped at 1800).
-     Below 1280 it keeps shrinking on the same slope until it meets the
-     normal full-width container (tablets and phones are unchanged). */
-  --wp-content: calc(1080px + (100vw - 1280px) * 0.625);
-  /* Homepage type scales with it: 16px up to ~1440, ~18px at 1920, 19px max.
-     Font sizes below are in em so they all follow this one value. */
-  font-size: clamp(16px, 0.42vw + 10px, 19px);
-  --wp-line: #1f2538;
-  --wp-panel: #0a0d18;
-  --wp-gap: 18px;
-  /* background of Spotify's dark (theme=0) embed; painted behind the iframe
-     so its built-in rounded corners read as square */
+  --wp-bg: #02060f;
+  --wp-panel: #050a14;
+  --wp-blue: #1f6ffb;
+  --wp-blue-bright: #3389ff;
+  --wp-line: #1c2b45;
+  --wp-line-card: #2c4060;
+  --wp-line-banner: #3d6293;
+  --wp-cond: 'Barlow Condensed', 'Archivo Narrow', sans-serif;
+  --wp-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --wp-gap: 15px;
+  /* side margin follows the reference (107px at 1586px = 6.75%), content capped at 1760px */
+  --wp-pad: clamp(16px, 6.75vw, 400px);
   --wp-spotify-dark: #282828;
+  background: var(--wp-bg);
+}
+
+html:has(.wp-home) body {
+  background: var(--wp-bg);
 }
 
 .wp-home .site-container {
-  max-width: calc(var(--wp-content) + 2 * var(--container-padding));
-}
-
-@media (min-width: 1440px) {
-  .wp-home {
-    --wp-content: calc(1180px + (100vw - 1440px) * 0.5417);
-  }
-}
-
-@media (min-width: 1920px) {
-  .wp-home {
-    --wp-content: min(1800px, calc(1440px + (100vw - 1920px) * 0.4375));
-  }
+  max-width: calc(1760px + 2 * var(--wp-pad));
+  padding-left: var(--wp-pad);
+  padding-right: var(--wp-pad);
 }
 
 .wp-home *,
@@ -42,222 +35,138 @@
   border-radius: 0 !important;
 }
 
-/* ---------- shared atoms ---------- */
-
-.wp-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.7em;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--color-accent);
+.wp-home iframe {
+  background: var(--wp-spotify-dark);
 }
 
+/* shared label: blue block, dark heavy letters */
 .wp-tag {
   display: inline-block;
   align-self: flex-start;
   max-width: 100%;
-  padding: 3px 8px;
-  font-size: 0.64em;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  padding: 4px 10px 3px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #fff;
-  background: var(--color-accent);
+  color: #050b1a;
+  background: var(--wp-blue);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.wp-meta {
-  font-size: 0.76em;
-  letter-spacing: 0.02em;
-  color: var(--color-text-muted);
-}
+/* ---------- banner (contained, bordered) ---------- */
 
-.wp-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 10px 16px;
-  font-size: 0.7em;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  border: 1px solid transparent;
-  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+.wp-banner-wrap {
+  padding-top: 16px;
 }
-
-.wp-btn--block {
-  display: flex;
-  width: 100%;
-}
-
-.wp-btn--primary {
-  background: var(--color-accent);
-  color: #fff;
-  border-color: var(--color-accent);
-}
-
-.wp-btn--primary:hover,
-.wp-slide:hover .wp-btn--primary {
-  background: #fff;
-  color: var(--color-bg);
-  border-color: #fff;
-}
-
-.wp-btn--ghost {
-  background: transparent;
-  color: var(--color-text);
-  border-color: #3a4258;
-}
-
-.wp-btn--ghost:hover {
-  border-color: #fff;
-}
-
-.wp-home iframe {
-  background: var(--wp-spotify-dark);
-}
-
-/* ---------- banner ---------- */
 
 .wp-banner {
   position: relative;
+  height: 116px;
   overflow: hidden;
-  /* bleed the photo up behind the translucent sticky navbar */
-  margin-top: calc(-1 * var(--navbar-height));
-  padding-top: var(--navbar-height);
-  border-bottom: 1px solid var(--wp-line);
-  background: #000;
+  background: #01040a;
+  border: 1px solid var(--wp-line-banner);
 }
 
+.wp-banner__art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* B&W forest behind the right half, the howling wolf in the middle, both
+   faded into black toward the title on the left */
 .wp-banner__photo {
   position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-
-/* The photo plus its original darkening gradients. Taller than the banner
-   (and scaled up by the parallax transform) so drifting never shows an edge. */
-.wp-banner__bg {
-  position: absolute;
-  inset: -12% 0;
-  background-image: linear-gradient(90deg, rgba(6, 7, 13, 0.92) 0%, rgba(6, 7, 13, 0.55) 45%, rgba(6, 7, 13, 0.85) 100%),
-    linear-gradient(180deg, rgba(6, 7, 13, 0.5) 0%, rgba(6, 7, 13, 0.2) 50%, rgba(6, 7, 13, 0.9) 100%),
-    var(--banner-image);
-  background-size: 100% 100%, 100% 100%, cover;
-  background-position: 0 0, 0 0, center 32%;
+  inset: -10px 0;
+  background-image: linear-gradient(90deg, #01040a 0%, #01040a 36%, rgba(1, 4, 10, 0.5) 50%, rgba(1, 4, 10, 0.3) 70%, rgba(1, 4, 10, 0.6) 100%),
+    var(--wp-forest);
+  background-size: 100% 100%, cover;
+  background-position: 0 0, center 45%;
   background-repeat: no-repeat;
-  filter: grayscale(1);
-  transform: scale(1.08);
+  filter: grayscale(1) brightness(0.9) contrast(1.15);
+  transform: scale(1.06);
   will-change: transform;
 }
 
-/* Fog: soft, irregular dark-blue banks (overlapping radial gradients, no
-   tiling), drifting on long alternate loops with different periods so the
-   combined shape never visibly repeats. Kept off the title on the left. */
-.wp-fog {
+/* the single howling wolf from wolf_pic5, mirrored to face right like the
+   reference, masked so the rest of the pack falls away; snout at ~60% */
+.wp-banner__wolf {
   position: absolute;
-  top: -30%;
-  bottom: -30%;
-  left: -25%;
-  width: 150%;
-  pointer-events: none;
-  mix-blend-mode: screen;
-  will-change: transform;
-  -webkit-mask-image: linear-gradient(90deg, transparent 8%, #000 42%, #000 100%);
-  mask-image: linear-gradient(90deg, transparent 8%, #000 42%, #000 100%);
+  left: calc(59.6% - 341px);
+  top: -111px;
+  width: 690px;
+  height: 460px;
+  background: var(--wp-wolf) center / 100% 100% no-repeat;
+  transform: scaleX(-1);
+  -webkit-mask-image: radial-gradient(ellipse 17% 27% at 52% 42%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 17% 27% at 52% 42%, #000 35%, transparent 100%);
 }
 
-.wp-fog--a {
-  background: radial-gradient(ellipse 38% 46% at 30% 62%, rgba(37, 70, 160, 0.34), transparent 70%),
-    radial-gradient(ellipse 30% 38% at 58% 40%, rgba(24, 48, 120, 0.3), transparent 72%),
-    radial-gradient(ellipse 44% 34% at 82% 70%, rgba(30, 58, 138, 0.28), transparent 70%);
-  opacity: 0.85;
-  animation: wp-fog-a 62s ease-in-out infinite alternate;
-}
-
-.wp-fog--b {
-  background: radial-gradient(ellipse 34% 52% at 45% 30%, rgba(20, 40, 105, 0.32), transparent 70%),
-    radial-gradient(ellipse 40% 30% at 70% 85%, rgba(40, 80, 175, 0.22), transparent 72%),
-    radial-gradient(ellipse 26% 40% at 92% 35%, rgba(22, 44, 112, 0.3), transparent 70%);
-  opacity: 0.7;
-  animation: wp-fog-b 87s ease-in-out infinite alternate;
-  animation-delay: -30s;
-}
-
-@keyframes wp-fog-a {
-  0% {
-    transform: translate3d(-6%, 2%, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(4%, -3%, 0) scale(1.06);
-  }
-  100% {
-    transform: translate3d(10%, 1%, 0) scale(1.02);
-  }
-}
-
-@keyframes wp-fog-b {
-  0% {
-    transform: translate3d(8%, -2%, 0) scale(1.04);
-  }
-  60% {
-    transform: translate3d(-3%, 3%, 0) scale(1);
-  }
-  100% {
-    transform: translate3d(-9%, -1%, 0) scale(1.07);
-  }
-}
-
-/* settles the fog into the page: darker at the bottom edge and behind the title */
-.wp-banner__shade {
+.wp-banner__bars {
   position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(180deg, transparent 55%, rgba(6, 7, 13, 0.75) 100%),
-    linear-gradient(90deg, rgba(6, 7, 13, 0.45) 0%, transparent 40%);
+  right: 4px;
+  bottom: 8px;
+  width: 30%;
+  height: 64%;
+  opacity: 0.72;
 }
 
-.wp-banner__inner {
+.wp-banner__brand {
   position: relative;
   z-index: 1;
   display: flex;
   align-items: center;
-  gap: 18px;
-  min-height: clamp(130px, 11vw, 200px);
-  padding-top: 18px;
-  padding-bottom: 18px;
+  height: 100%;
+  padding-left: 27px;
 }
 
 .wp-banner__logo {
-  width: clamp(48px, 4.2vw, 76px);
-  height: auto;
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.wp-banner__divider {
+  width: 2px;
+  height: 72px;
+  margin: 0 22px 0 26px;
+  background: var(--wp-blue);
   flex-shrink: 0;
 }
 
+.wp-banner__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
 .wp-banner__title {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2.1em, 3.4vw, 4.4em);
-  line-height: 0.92;
-  letter-spacing: -0.035em;
+  font-family: var(--wp-cond);
+  font-weight: 800;
+  font-size: 54px;
+  line-height: 0.86;
+  letter-spacing: 0.005em;
   text-transform: uppercase;
   color: #fff;
+  white-space: nowrap;
 }
 
 .wp-banner__tagline {
-  margin-top: 8px;
-  font-size: 0.82em;
-  font-weight: 600;
-  letter-spacing: 0.22em;
+  margin-top: 9px;
+  padding-left: 4px;
+  font-family: var(--wp-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.235em;
   text-transform: uppercase;
-  color: #c3c7d1;
+  color: #d4d8e0;
+  white-space: nowrap;
 }
 
 /* ---------- 70 / 30 layout ---------- */
@@ -267,27 +176,27 @@
   grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
   gap: var(--wp-gap);
   align-items: start;
-  padding-top: var(--wp-gap);
-  padding-bottom: 8px;
+  padding-top: 16px;
+  padding-bottom: 28px;
 }
 
 .wp-layout__main {
   display: flex;
   flex-direction: column;
-  gap: var(--wp-gap);
+  gap: 16px;
   min-width: 0;
 }
 
-/* featured story carousel: cinematic slides, text over a dark gradient */
+/* ---------- featured story carousel ---------- */
+
 .wp-carousel {
   position: relative;
-  aspect-ratio: 20 / 9;
+  aspect-ratio: 2.215 / 1;
   min-height: 300px;
-  max-height: 58vh;
   width: 100%;
   overflow: hidden;
   background: #000;
-  border: 1px solid var(--wp-line);
+  border: 1px solid var(--wp-line-banner);
   touch-action: pan-y;
 }
 
@@ -309,6 +218,102 @@
   z-index: 1;
 }
 
+.wp-slide__fill {
+  position: absolute;
+  inset: -30px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(26px) brightness(0.42) saturate(0.7);
+}
+
+.wp-slide__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 64% center;
+  transition: filter 400ms ease;
+}
+
+.wp-slide:hover .wp-slide__img {
+  filter: brightness(1.06);
+}
+
+.wp-slide__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(2, 6, 15, 0.8) 0%, rgba(2, 6, 15, 0.55) 35%, rgba(2, 6, 15, 0.1) 62%, rgba(2, 6, 15, 0) 100%),
+    linear-gradient(180deg, rgba(2, 6, 15, 0) 40%, rgba(2, 6, 15, 0.55) 78%, rgba(2, 6, 15, 0.85) 100%);
+}
+
+.wp-slide__body {
+  position: absolute;
+  left: 22px;
+  right: 200px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.wp-slide__title {
+  max-width: min(500px, 100%);
+  margin-top: 2px;
+  font-family: var(--wp-cond);
+  font-weight: 800;
+  font-size: clamp(28px, 2.05vw + 12.5px, 56px);
+  line-height: 0.93;
+  letter-spacing: 0.002em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+.wp-slide__excerpt {
+  max-width: 585px;
+  font-size: clamp(13px, 0.3vw + 9.5px, 16.5px);
+  line-height: 1.17;
+  color: #e1e4ea;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.wp-slide__meta {
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #d0d4dc;
+}
+
+.wp-slide__read {
+  position: absolute;
+  right: 22px;
+  bottom: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 32px;
+  padding: 0 13px 0 15px;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--wp-blue-bright);
+  border: 2px solid var(--wp-blue);
+  background: rgba(2, 6, 15, 0.35);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.wp-slide:hover .wp-slide__read {
+  background: var(--wp-blue);
+  color: #fff;
+}
+
 .wp-carousel__controls {
   position: absolute;
   top: 12px;
@@ -316,36 +321,36 @@
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .wp-carousel__arrow {
-  width: 32px;
-  height: 32px;
+  width: 26px;
+  height: 26px;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #fff;
-  background: rgba(6, 7, 13, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(2, 6, 15, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .wp-carousel__arrow:hover {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
+  background: var(--wp-blue);
+  border-color: var(--wp-blue);
 }
 
 .wp-carousel__dots {
   display: flex;
-  gap: 6px;
+  gap: 5px;
   padding: 0 2px;
 }
 
 .wp-carousel__dot {
-  width: 10px;
-  height: 10px;
-  background: rgba(255, 255, 255, 0.35);
+  width: 8px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.32);
   border: 0;
   transition: background-color var(--transition-fast);
 }
@@ -355,7 +360,7 @@
 }
 
 .wp-carousel__dot.is-active {
-  background: var(--color-accent);
+  background: var(--wp-blue);
 }
 
 .wp-carousel__arrow:focus-visible,
@@ -364,145 +369,88 @@
   outline-offset: 2px;
 }
 
-.wp-slide__img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 30%;
-  transition: transform 400ms ease, filter 400ms ease;
-}
+/* ---------- section header (blue accent bar + rule + outlined action) ---------- */
 
-.wp-slide:hover .wp-slide__img {
-  filter: brightness(1.08);
-}
-
-.wp-slide__shade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(6, 7, 13, 0) 25%, rgba(6, 7, 13, 0.6) 55%, rgba(6, 7, 13, 0.96) 100%),
-    linear-gradient(90deg, rgba(6, 7, 13, 0.55) 0%, rgba(6, 7, 13, 0) 65%);
-}
-
-.wp-slide__body {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  padding: clamp(16px, 2vw, 30px);
-  max-width: 860px;
-}
-
-.wp-slide__title {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(1.45em, 1.7vw + 0.6em, 2.5em);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  color: #fff;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
-}
-
-.wp-slide__excerpt {
-  font-size: 0.92em;
-  line-height: 1.5;
-  color: #d0d3db;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.wp-slide__foot {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-top: 4px;
-}
-
-.wp-slide__meta {
-  font-size: 0.78em;
-  letter-spacing: 0.03em;
-  color: #aeb3bf;
-}
-
-/* section headers */
 .wp-sec__head {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 12px;
-}
-
-.wp-sec__titles {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  gap: 12px;
+  margin-bottom: 11px;
 }
 
 .wp-sec__title {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 1.2em;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--wp-cond);
+  font-weight: 800;
+  font-size: 33px;
   line-height: 1;
-  white-space: nowrap;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.005em;
   text-transform: uppercase;
-  color: var(--color-text);
+  color: #fff;
+  white-space: nowrap;
+}
+
+.wp-sec__title::before {
+  content: '';
+  width: 6px;
+  height: 24px;
+  background: var(--wp-blue);
+  flex-shrink: 0;
 }
 
 .wp-sec__rule {
   flex: 1;
   height: 1px;
-  background: var(--wp-line);
+  background: #34507e;
 }
 
 .wp-sec__action {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.7em;
-  font-weight: 700;
+  gap: 8px;
+  height: 26px;
+  padding: 0 11px 0 12px;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-text-secondary);
+  color: #fff;
+  border: 1px solid #3a5d96;
   white-space: nowrap;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .wp-sec__action:hover {
-  color: #fff;
+  border-color: var(--wp-blue);
+  background: rgba(31, 111, 251, 0.12);
 }
 
-/* latest stories */
+/* ---------- latest stories ---------- */
+
 .wp-stories {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: 11px;
 }
 
 .wp-card {
   display: flex;
   flex-direction: column;
   background: var(--wp-panel);
-  border: 1px solid var(--wp-line);
+  border: 1px solid var(--wp-line-card);
   transition: border-color var(--transition-fast);
 }
 
 .wp-card:hover {
-  border-color: #3a4258;
+  border-color: var(--wp-blue);
 }
 
 .wp-card__media {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 2.3 / 1;
   overflow: hidden;
   background: #000;
-  border-bottom: 1px solid var(--wp-line);
 }
 
 .wp-card__img {
@@ -518,31 +466,43 @@
 }
 
 .wp-card__body {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 6px;
   flex: 1;
-  padding: 10px 12px 12px;
+  padding: 0 10px 10px;
+}
+
+/* the tag sits across the bottom edge of the image */
+.wp-card__tag {
+  position: relative;
+  z-index: 1;
+  margin-top: -7px;
+  font-size: 0.66rem;
+  padding: 3px 7px 2px;
 }
 
 .wp-card__title {
-  font-size: 0.92em;
+  margin-top: 6px;
+  font-size: clamp(13.5px, 0.3vw + 10.2px, 17px);
   font-weight: 700;
-  line-height: 1.3;
-  color: var(--color-text);
+  line-height: 1.2;
+  letter-spacing: -0.018em;
+  color: #fff;
 }
 
 .wp-card:hover .wp-card__title {
-  color: #fff;
   text-decoration: underline;
-  text-decoration-color: var(--color-accent);
+  text-decoration-color: var(--wp-blue);
   text-underline-offset: 3px;
 }
 
 .wp-card__excerpt {
-  font-size: 0.8em;
-  line-height: 1.5;
-  color: var(--color-text-secondary);
+  margin-top: 5px;
+  padding: 0 2px;
+  font-size: clamp(11px, 0.15vw + 9px, 13px);
+  line-height: 1.48;
+  color: #b4b9c3;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -551,47 +511,185 @@
 
 .wp-card__meta {
   margin-top: auto;
-  padding-top: 4px;
+  padding: 9px 2px 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #c3c7cf;
 }
 
 /* ---------- radio sidebar ---------- */
 
-.wp-radio {
+.wp-side {
   display: flex;
   flex-direction: column;
-  gap: 12px;
   min-width: 0;
-  padding: 14px;
-  background: var(--wp-panel);
-  border: 1px solid var(--wp-line);
+  padding: 10px 13px 28px;
+  background: #03070d;
+  border: 1px solid #1f3352;
 }
 
-.wp-radio__title {
+.wp-side__title {
+  padding-bottom: 9px;
+  margin-bottom: 13px;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(1.4em, 1.1vw + 0.6em, 1.9em);
+  font-size: clamp(21px, 0.84vw + 13.2px, 32px);
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.005em;
   text-transform: uppercase;
   color: #fff;
+  border-bottom: 1px solid #2a5fc0;
+  white-space: nowrap;
 }
 
-.wp-radio__title span {
-  color: var(--color-accent);
+.wp-side__title span {
+  color: var(--wp-blue);
 }
 
 .wp-home .spotify-playlist-embed.wp-embed {
   background: var(--wp-spotify-dark);
-  border: 1px solid var(--wp-line);
+  border: 1px solid #262a31;
   box-shadow: none;
 }
 
-/* Desktop: the radio panel follows the reader down the editorial column.
-   The site sets overflow-x: hidden on html AND body, which turns body into a
-   scroll container and silently disables every position: sticky. On the
-   homepage only, use clip instead (same no-sideways-scroll effect, no scroll
-   container) and keep the navbar scrolling away exactly as it does today.
-   Only on screens tall enough to show the whole panel. */
+.wp-side__radio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 36px;
+  margin-top: 11px;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #06122b;
+  background: #1e72fe;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.wp-side__radio:hover {
+  background: #fff;
+  color: #02060f;
+}
+
+.wp-side__rotation {
+  margin-top: 26px;
+}
+
+.wp-side__subhead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.wp-side__subhead h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.wp-side__subhead span {
+  flex: 1;
+  height: 1px;
+  background: #3a5a9a;
+}
+
+.wp-tracks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wp-track {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 60px;
+  padding-left: 7px;
+  border-bottom: 1px solid #1d2738;
+  min-width: 0;
+}
+
+a.wp-track:hover .wp-track__title {
+  color: var(--wp-blue-bright);
+}
+
+.wp-track__art {
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid #2a2f3a;
+  color: var(--color-text-muted);
+}
+
+.wp-track__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wp-track__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.wp-track__title,
+.wp-track__artist {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wp-track__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  transition: color var(--transition-fast);
+}
+
+.wp-track__artist {
+  font-size: 13px;
+  color: #a9aeb8;
+}
+
+.wp-side__submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 40px;
+  margin-top: 26px;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fff;
+  border: 2px solid #2f86ff;
+  transition: background-color var(--transition-fast);
+}
+
+.wp-side__submit:hover {
+  background: rgba(47, 134, 255, 0.15);
+}
+
+/* desktop: the sidebar follows the reader down the editorial column. The
+   site sets overflow-x: hidden on html AND body, which turns body into a
+   scroll container and disables position: sticky; on the homepage use clip
+   instead and keep the navbar scrolling away as it does on other pages. */
 html:has(.wp-home),
 html:has(.wp-home) body {
   overflow-x: clip;
@@ -608,312 +706,55 @@ html:has(.wp-home) .navbar {
   }
 }
 
-/* ---------- in rotation ticker ---------- */
-
-.wp-ticker {
-  display: flex;
-  align-items: stretch;
-  height: 56px;
-  background: #04050a;
-  border-bottom: 1px solid var(--wp-line);
-}
-
-.wp-ticker__label {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  padding: 0 16px;
-  font-size: 0.66em;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #fff;
-  background: var(--color-accent);
-  white-space: nowrap;
-}
-
-.wp-ticker__scroller {
-  flex: 1;
-  min-width: 0;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-  -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, #000 92%, transparent);
-}
-
-.wp-ticker__scroller::-webkit-scrollbar {
-  display: none;
-}
-
-.wp-ticker__rail,
-.wp-ticker__set {
-  display: flex;
-  height: 100%;
-  width: max-content;
-}
-
-.wp-tick {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  height: 100%;
-  padding: 0 22px 0 12px;
-  border-right: 1px solid var(--wp-line);
-  max-width: 320px;
-}
-
-a.wp-tick:hover .wp-tick__title,
-a.wp-tick:focus-visible .wp-tick__title {
-  color: var(--color-accent);
-}
-
-a.wp-tick:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: -2px;
-}
-
-.wp-tick__art {
-  flex-shrink: 0;
-  width: 38px;
-  height: 38px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background: #000;
-  border: 1px solid var(--wp-line);
-  color: var(--color-text-muted);
-}
-
-.wp-tick__art img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.wp-tick__text {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  min-width: 0;
-}
-
-.wp-tick__title,
-.wp-tick__artist {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.wp-tick__title {
-  font-size: 0.84em;
-  font-weight: 700;
-  color: #fff;
-  transition: color var(--transition-fast);
-}
-
-.wp-tick__artist {
-  font-size: 0.74em;
-  color: var(--color-text-secondary);
-}
-
-/* ---------- track of the day ---------- */
-
-.wp-totd {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 12px;
-  background: var(--wp-panel);
-  border: 1px solid var(--wp-line);
-  border-left: 3px solid var(--color-accent);
-}
-
-.wp-totd__art {
-  flex-shrink: 0;
-  width: 84px;
-  height: 84px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background: #000;
-  border: 1px solid var(--wp-line);
-  color: var(--color-text-muted);
-}
-
-.wp-totd__art img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.wp-totd__body {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.wp-totd__label {
-  font-size: 0.64em;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-
-.wp-totd__title {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 1.15em;
-  line-height: 1.1;
-  text-transform: uppercase;
-  color: #fff;
-  overflow-wrap: anywhere;
-}
-
-.wp-totd__title span {
-  font-family: var(--font-sans);
-  font-size: 0.72em;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--color-text-secondary);
-}
-
-.wp-totd__blurb {
-  font-size: 0.8em;
-  line-height: 1.5;
-  color: var(--color-text-secondary);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.wp-totd__cta {
-  flex-shrink: 0;
-}
-
-/* ---------- sidebar column: radio, The Den, Pack's Picks ---------- */
-
-.wp-side {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-}
-
-.wp-den {
-  position: relative;
-  overflow: hidden;
-  background: #050816;
-  border: 1px solid var(--wp-line);
-}
-
-.wp-den__art {
-  position: relative;
-  height: 120px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(ellipse 60% 80% at 50% 60%, rgba(59, 130, 246, 0.45), transparent 70%),
-    radial-gradient(ellipse 90% 60% at 80% 0%, rgba(30, 58, 138, 0.6), transparent 70%),
-    repeating-linear-gradient(90deg, rgba(59, 130, 246, 0.08) 0 2px, transparent 2px 9px),
-    linear-gradient(180deg, #0b1530, #050816);
-  border-bottom: 1px solid var(--wp-line);
-}
-
-.wp-den__icon {
-  color: #dbe7ff;
-  filter: drop-shadow(0 0 14px rgba(59, 130, 246, 0.9)) drop-shadow(0 0 30px rgba(59, 130, 246, 0.5));
-}
-
-.wp-den__body {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 12px 14px 14px;
-}
-
-.wp-den__soon {
-  align-self: flex-start;
-  padding: 3px 7px;
-  font-size: 0.6em;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-bg);
-  background: #fff;
-}
-
-.wp-den__title {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 1.35em;
-  line-height: 1;
-  text-transform: uppercase;
-  color: #fff;
-}
-
-.wp-den__copy {
-  font-size: 0.8em;
-  line-height: 1.5;
-  color: var(--color-text-secondary);
-}
-
-.wp-picks {
-  display: flex;
-  align-items: flex-start;
-  gap: 11px;
-  padding: 12px 14px;
-  background: var(--wp-panel);
-  border: 1px solid var(--wp-line);
-}
-
-.wp-picks__icon {
-  flex-shrink: 0;
-  margin-top: 2px;
-  color: var(--color-accent);
-}
-
-.wp-picks__title {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 1em;
-  text-transform: uppercase;
-  color: #fff;
-}
-
-.wp-picks__copy {
-  margin-top: 3px;
-  font-size: 0.78em;
-  color: var(--color-text-secondary);
-}
-
-/* ---------- reduced motion: everything holds still ---------- */
-
-@media (prefers-reduced-motion: reduce) {
-  .wp-home *,
-  .wp-home *::before,
-  .wp-home *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-
-  .wp-card:hover .wp-card__img,
-  .wp-card:focus-visible .wp-card__img {
-    transform: none;
-  }
-}
-
-/* ---------- below the fold ---------- */
+/* ---------- below the reference: Featured Artist + roster ---------- */
 
 .wp-sec {
-  padding: 20px 0 28px;
+  padding: 8px 0 32px;
+}
+
+.wp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 2px solid transparent;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.wp-btn--primary {
+  background: var(--wp-blue);
+  color: #fff;
+  border-color: var(--wp-blue);
+}
+
+.wp-btn--primary:hover {
+  background: #fff;
+  color: var(--wp-bg);
+  border-color: #fff;
+}
+
+.wp-btn--ghost {
+  background: transparent;
+  color: #fff;
+  border-color: #3a5d96;
+}
+
+.wp-btn--ghost:hover {
+  border-color: #fff;
+}
+
+.wp-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--wp-blue-bright);
 }
 
 /* featured artist */
@@ -1085,7 +926,30 @@ a.wp-tick:focus-visible {
 }
 
 
+
+/* ---------- reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .wp-home *,
+  .wp-home *::before,
+  .wp-home *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .wp-card:hover .wp-card__img,
+  .wp-card:focus-visible .wp-card__img {
+    transform: none;
+  }
+}
+
 /* ---------- responsive ---------- */
+
+@media (max-width: 1280px) {
+  .wp-slide__body {
+    right: 190px;
+  }
+}
 
 @media (max-width: 1100px) {
   .wp-spotlight {
@@ -1100,12 +964,22 @@ a.wp-tick:focus-visible {
   .wp-roster__list li:nth-last-child(-n + 2) .wp-roster__item {
     border-bottom: 0;
   }
+
+  .wp-banner__bars {
+    width: 36%;
+  }
 }
 
 /* editorial and radio stack: stories first, then the radio panel */
 @media (max-width: 1023px) {
   .wp-layout {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .wp-banner__photo {
+    background-position: 0 0, 70% 26%, center 40%;
   }
 }
 
@@ -1117,17 +991,65 @@ a.wp-tick:focus-visible {
   .wp-carousel {
     aspect-ratio: 1 / 1;
     min-height: 340px;
-    max-height: none;
   }
 
   .wp-slide__body {
-    padding-right: 16px;
+    right: 16px;
+    left: 16px;
+    bottom: 64px;
   }
 
-  .wp-slide__excerpt {
-    -webkit-line-clamp: 3;
+  .wp-slide__read {
+    left: 16px;
+    right: auto;
+    bottom: 18px;
   }
 
+  .wp-banner {
+    height: 96px;
+  }
+
+  .wp-banner__brand {
+    padding-left: 14px;
+  }
+
+  .wp-banner__logo {
+    width: 52px;
+    height: 52px;
+  }
+
+  .wp-banner__divider {
+    height: 52px;
+    margin: 0 12px 0 14px;
+  }
+
+  .wp-banner__title {
+    font-size: 40px;
+  }
+
+  .wp-banner__tagline {
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    margin-top: 6px;
+    padding-left: 2px;
+  }
+
+  .wp-banner__bars {
+    width: 34%;
+    height: 50%;
+    opacity: 0.35;
+  }
+
+  .wp-banner__wolf {
+    left: calc(78% - 341px);
+    opacity: 0.45;
+  }
+
+  .wp-banner__photo {
+    background-image: linear-gradient(90deg, #01040a 0%, rgba(1, 4, 10, 0.75) 55%, rgba(1, 4, 10, 0.55) 100%),
+      var(--wp-wolf), var(--wp-forest);
+    background-position: 0 0, 85% 26%, center 40%;
+  }
 }
 
 @media (max-width: 720px) {
@@ -1151,51 +1073,72 @@ a.wp-tick:focus-visible {
 }
 
 @media (max-width: 640px) {
-  .wp-home {
-    --wp-gap: 14px;
-  }
-
-  .wp-ticker {
-    height: 52px;
-  }
-
-  .wp-ticker__label {
-    padding: 0 10px;
-    font-size: 0.6em;
-  }
-
-  .wp-totd {
-    flex-wrap: wrap;
-  }
-
-  .wp-totd__art {
-    width: 64px;
-    height: 64px;
-  }
-
-  .wp-totd__body {
-    flex-basis: calc(100% - 80px);
-  }
-
-  .wp-totd__cta {
-    flex: 1 1 100%;
-  }
-
-  .wp-banner__inner {
-    gap: 12px;
-    min-height: 110px;
-  }
-
-  .wp-banner__tagline {
-    font-size: 0.68em;
-    letter-spacing: 0.16em;
-  }
-
   .wp-sec__rule {
     display: none;
   }
 
   .wp-sec__head {
     justify-content: space-between;
+  }
+
+  .wp-sec__title {
+    font-size: 25px;
+    gap: 11px;
+  }
+
+  .wp-sec__action {
+    height: 24px;
+    padding: 0 8px 0 9px;
+    gap: 6px;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (max-width: 400px) {
+  .wp-banner__title {
+    font-size: 34px;
+  }
+
+  .wp-banner__tagline {
+    font-size: 8px;
+    letter-spacing: 0.12em;
+  }
+
+  .wp-banner__logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .wp-banner__divider {
+    height: 44px;
+    margin: 0 10px;
+  }
+}
+
+@media (max-width: 400px) {
+  .wp-sec__head {
+    gap: 8px;
+  }
+
+  .wp-sec__title {
+    font-size: 22px;
+    gap: 9px;
+  }
+
+  .wp-sec__action svg {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .wp-sec__title {
+    font-size: 19px;
+  }
+
+  .wp-sec__action {
+    padding: 0 6px;
+    font-size: 0.55rem;
+    letter-spacing: 0.05em;
   }
 }

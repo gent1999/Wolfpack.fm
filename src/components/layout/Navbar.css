@@ -3,19 +3,15 @@
   top: 0;
   z-index: var(--z-navbar);
   width: 100%;
-  /* Semi-transparent so the hero background (which now extends up behind
-     the navbar -- see .hero's negative margin-top in Hero.css) shows
-     through. On pages with no hero behind it, this just sits over the
-     plain --color-bg page background, which reads the same as a solid navbar. */
-  background: rgba(6, 7, 13, 0.35);
-  border-bottom: 1px solid rgba(59, 130, 246, 0.35);
+  background: #03060f;
+  border-bottom: 1px solid #1c2c48;
 }
 
 .navbar__inner {
   height: var(--navbar-height);
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-end;
 }
 
 /* Row 1: logo centered. The spacer + menu-button either side of it are
@@ -25,7 +21,7 @@
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  height: 46px;
+  height: 40px;
 }
 
 .navbar__brand-spacer {
@@ -36,70 +32,64 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 9px;
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: 1.16rem;
   font-weight: 400;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.01em;
   text-transform: uppercase;
   color: var(--color-text);
   white-space: nowrap;
 }
 
 .navbar__logo-icon {
-  width: 26px;
-  height: 26px;
+  width: 30px;
+  height: 30px;
   flex-shrink: 0;
 }
 
-/* Row 2: nav links + search, also centered. Hidden below 900px in favor of
-   the hamburger menu button in row 1 (see @media block below). */
+/* Row 2: compact uppercase links; the active one gets a thick blue bar that
+   sits on the navbar's bottom border. Hidden below 900px (hamburger menu). */
 .navbar__nav {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  gap: 28px;
-  height: 36px;
+  height: 31px;
 }
 
 .navbar__links {
   display: flex;
-  align-items: center;
-  gap: 36px;
+  align-items: flex-end;
+  gap: 22px;
+  height: 100%;
+}
+
+.navbar__links li {
+  height: 100%;
 }
 
 .navbar__link {
-  font-size: 0.9rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: var(--color-text-secondary);
-  transition: color var(--transition-fast);
-  padding: 4px 0;
-  border-bottom: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 12px 3px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #c9ced8;
+  border-bottom: 4px solid transparent;
+  margin-bottom: -1px;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .navbar__link:hover {
-  color: var(--color-text);
-}
-
-/* Radio + Stories: same size and weight, both lead the nav */
-.navbar__link--primary {
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  font-size: 0.8rem;
-  color: var(--color-text);
+  color: #fff;
 }
 
 .navbar__link--active {
-  color: var(--color-text);
-  border-bottom: 1px solid var(--color-accent);
-}
-
-.navbar__divider {
-  width: 1px;
-  height: 20px;
-  background: var(--color-border);
+  color: #fff;
+  border-bottom-color: #1f6ffb;
 }
 
 .navbar__icon-button {

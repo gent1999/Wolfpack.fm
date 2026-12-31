@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
 import WolfpackBanner from '../components/home/WolfpackBanner.jsx';
-import RotationTicker from '../components/home/RotationTicker.jsx';
 import StoryCarousel from '../components/home/StoryCarousel.jsx';
-import TrackOfTheDay from '../components/home/TrackOfTheDay.jsx';
 import LatestStories from '../components/home/LatestStories.jsx';
 import RadioSidebar from '../components/home/RadioSidebar.jsx';
 import FeaturedArtist from '../components/home/FeaturedArtist.jsx';
@@ -42,14 +40,12 @@ function Home() {
   return (
     <main className="page-main wp-home" aria-label="Home">
       <WolfpackBanner />
-      <RotationTicker tracks={tracks.items} />
       <div className="site-container wp-layout">
         <div className="wp-layout__main">
           <StoryCarousel stories={carouselStories} />
-          <TrackOfTheDay track={starredTrack} source="starred" />
           <LatestStories stories={latestStories} />
         </div>
-        <RadioSidebar />
+        <RadioSidebar tracks={tracks.items.slice(0, 4)} />
       </div>
       <FeaturedArtist track={starredTrack} artists={artists.items} />
     </main>

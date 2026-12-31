@@ -1,7 +1,8 @@
 import { useLayoutEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Headphones, Trophy } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Music2 } from 'lucide-react';
 import SpotifyPlaylistEmbed from '../radio/SpotifyPlaylistEmbed.jsx';
+import { spotifyTrackUrl, useSpotifyArtwork } from '../../utils/spotify.js';
 
 const PLAYLIST_ID = '5BU7iuKWstCxQQ5C45Zg8Y';
 const STICKY_GAP = 16;
@@ -28,52 +29,77 @@ function useStickyTop(ref) {
   }, [ref]);
 }
 
-function RadioSidebar() {
+function TrackRow({ track }) {
+  const art = useSpotifyArtwork(track.spotifyTrackId);
+  const inner = (
+    <>
+      <span className="wp-track__art">
+        {art ? <img src={art} alt="" loading="lazy" /> : <Music2 size={16} strokeWidth={1.75} aria-hidden="true" />}
+      </span>
+      <span className="wp-track__text">
+        <span className="wp-track__title">{track.title}</span>
+        <span className="wp-track__artist">{track.artist}</span>
+      </span>
+    </>
+  );
+  return (
+    <li>
+      {track.spotifyTrackId ? (
+        <a
+          className="wp-track"
+          href={spotifyTrackUrl(track.spotifyTrackId)}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${track.title} by ${track.artist} on Spotify`}
+        >
+          {inner}
+        </a>
+      ) : (
+        <div className="wp-track">{inner}</div>
+      )}
+    </li>
+  );
+}
+
+// Playlist embed, View Radio, then the first four Radio Tracks in their
+// admin-panel order (the API sorts by position).
+function RadioSidebar({ tracks }) {
   const ref = useRef(null);
   useStickyTop(ref);
   return (
     <aside className="wp-side" ref={ref} aria-label="Wolfpack Radio" data-testid="radio-sidebar">
-      <div className="wp-radio">
-        <h2 className="wp-radio__title">
-          Wolfpack <span>Radio</span>
-        </h2>
-        <SpotifyPlaylistEmbed
-          className="wp-embed"
-          playlistId={PLAYLIST_ID}
-          title="Wolfpack Radio playlist on Spotify"
-          height={352}
-          theme="0"
-        />
-        <Link to="/radio" className="wp-btn wp-btn--primary wp-btn--block" data-testid="view-radio">
-          View Radio <ArrowRight size={14} strokeWidth={2.25} aria-hidden="true" />
-        </Link>
-      </div>
+      <h2 className="wp-side__title">
+        Wolfpack <span>Radio</span>
+      </h2>
 
-      {/* Promo only: the listening room itself is not built yet. */}
-      <section className="wp-den" aria-label="The Den" data-testid="the-den">
-        <div className="wp-den__art" aria-hidden="true">
-          <Headphones className="wp-den__icon" size={64} strokeWidth={1.1} />
-        </div>
-        <div className="wp-den__body">
-          <span className="wp-den__soon">Coming Soon</span>
-          <h3 className="wp-den__title">The Den</h3>
-          <p className="wp-den__copy">
-            Wolfpack.fm&apos;s community listening room. Discover music together, chat and react to songs.
-          </p>
-        </div>
-      </section>
+      <SpotifyPlaylistEmbed
+        className="wp-embed"
+        playlistId={PLAYLIST_ID}
+        title="Wolfpack Radio playlist on Spotify"
+        height={352}
+        theme="0"
+      />
 
-      {/* Placeholder until community voting exists: no rankings, no votes. */}
-      <section className="wp-picks" aria-label="Pack's Picks" data-testid="packs-picks">
-        <Trophy className="wp-picks__icon" size={18} strokeWidth={1.75} aria-hidden="true" />
-        <div>
-          <h3 className="wp-picks__title">Pack&apos;s Picks</h3>
-          <p className="wp-picks__copy">Community-voted rankings. Voting opens soon.</p>
-        </div>
-      </section>
+      <Link to="/radio" className="wp-side__radio" data-testid="view-radio">
+        View Radio <ArrowUpRight size={17} strokeWidth={2.5} aria-hidden="true" />
+      </Link>
 
-      <Link to="/submit" className="wp-btn wp-btn--ghost wp-btn--block" data-testid="submit-music">
-        Submit Your Music
+      {tracks.length > 0 && (
+        <div className="wp-side__rotation">
+          <div className="wp-side__subhead">
+            <h3>In Rotation</h3>
+            <span aria-hidden="true" />
+          </div>
+          <ol className="wp-tracks" data-testid="rotation">
+            {tracks.map((track) => (
+              <TrackRow key={track.id} track={track} />
+            ))}
+          </ol>
+        </div>
+      )}
+
+      <Link to="/submit" className="wp-side__submit" data-testid="submit-music">
+        Submit Your Music <ArrowRight size={17} strokeWidth={2.25} aria-hidden="true" />
       </Link>
     </aside>
   );

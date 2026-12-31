@@ -8,7 +8,7 @@ import { useReducedMotion } from '../../utils/motion.js';
 const INTERVAL = 7000;
 
 function Slide({ story, active, index, count }) {
-  const excerpt = makeExcerpt(story.content, 190);
+  const excerpt = makeExcerpt(story.content, 210);
   return (
     <Link
       to={`/stories/${story.slug}`}
@@ -20,23 +20,22 @@ function Slide({ story, active, index, count }) {
       aria-label={`${index + 1} of ${count}`}
       data-testid="hero-story"
     >
+      <div className="wp-slide__fill" style={{ backgroundImage: `url("${story.imageUrl || placeholderArt}")` }} aria-hidden="true" />
       <img src={story.imageUrl || placeholderArt} alt="" className="wp-slide__img" loading={index === 0 ? 'eager' : 'lazy'} />
       <div className="wp-slide__shade" aria-hidden="true" />
       <div className="wp-slide__body">
-        {story.tag && <span className="wp-tag">{story.tag}</span>}
+        <span className="wp-tag">Featured Story</span>
         <h2 className="wp-slide__title">{story.title}</h2>
         {excerpt && <p className="wp-slide__excerpt">{excerpt}</p>}
-        <div className="wp-slide__foot">
-          <span className="wp-slide__meta">
-            {story.authorName}
-            {story.authorName && ' · '}
-            {formatDate(story.publishedAt || story.createdAt)}
-          </span>
-          <span className="wp-btn wp-btn--primary">
-            Read Story <ArrowRight size={14} strokeWidth={2.25} aria-hidden="true" />
-          </span>
-        </div>
+        <span className="wp-slide__meta">
+          {story.authorName}
+          {story.authorName && <span aria-hidden="true">&nbsp;&nbsp;·&nbsp;&nbsp;</span>}
+          {formatDate(story.publishedAt || story.createdAt)}
+        </span>
       </div>
+      <span className="wp-slide__read">
+        Read Story <ArrowRight size={15} strokeWidth={2.5} aria-hidden="true" />
+      </span>
     </Link>
   );
 }
@@ -100,7 +99,7 @@ function StoryCarousel({ stories }) {
       {count > 1 && (
         <div className="wp-carousel__controls">
           <button type="button" className="wp-carousel__arrow" onClick={() => go(current - 1)} aria-label="Previous story" data-testid="carousel-prev">
-            <ChevronLeft size={18} strokeWidth={2.25} aria-hidden="true" />
+            <ChevronLeft size={15} strokeWidth={2.5} aria-hidden="true" />
           </button>
           <div className="wp-carousel__dots" role="tablist" aria-label="Choose a story">
             {stories.map((story, i) => (
@@ -116,7 +115,7 @@ function StoryCarousel({ stories }) {
             ))}
           </div>
           <button type="button" className="wp-carousel__arrow" onClick={() => go(current + 1)} aria-label="Next story" data-testid="carousel-next">
-            <ChevronRight size={18} strokeWidth={2.25} aria-hidden="true" />
+            <ChevronRight size={15} strokeWidth={2.5} aria-hidden="true" />
           </button>
         </div>
       )}
