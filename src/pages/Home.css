@@ -219,8 +219,9 @@ a:hover > .wp-hero-story__body .wp-btn--primary {
 .wp-hero-story {
   position: relative;
   display: block;
-  aspect-ratio: 16 / 9;
-  max-height: 72vh;
+  aspect-ratio: 20 / 9;
+  min-height: 300px;
+  max-height: 58vh;
   width: 100%;
   overflow: hidden;
   background: #000;
@@ -525,11 +526,25 @@ a.wp-track:hover .wp-track__title {
   color: var(--color-text-secondary);
 }
 
-/* desktop: the radio panel follows the reader down the editorial column */
-@media (min-width: 1024px) {
+/* Desktop: the radio panel follows the reader down the editorial column.
+   The site sets overflow-x: hidden on html AND body, which turns body into a
+   scroll container and silently disables every position: sticky. On the
+   homepage only, use clip instead (same no-sideways-scroll effect, no scroll
+   container) and keep the navbar scrolling away exactly as it does today.
+   Only on screens tall enough to show the whole panel. */
+html:has(.wp-home),
+html:has(.wp-home) body {
+  overflow-x: clip;
+}
+
+html:has(.wp-home) .navbar {
+  position: relative;
+}
+
+@media (min-width: 1024px) and (min-height: 840px) {
   .wp-radio {
     position: sticky;
-    top: calc(var(--navbar-height) + 12px);
+    top: 16px;
   }
 }
 
@@ -738,7 +753,8 @@ a.wp-track:hover .wp-track__title {
   }
 
   .wp-hero-story {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1 / 1;
+    min-height: 340px;
     max-height: none;
   }
 

@@ -50,7 +50,7 @@ function RadioSidebar({ tracks }) {
         className="wp-embed"
         playlistId={PLAYLIST_ID}
         title="Wolfpack Radio playlist on Spotify"
-        height={152}
+        height={352}
         theme="0"
       />
 
