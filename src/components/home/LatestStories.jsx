@@ -8,7 +8,7 @@ function LatestStories({ stories }) {
   return (
     <section className="wp-sec" aria-label="Latest Stories">
       <div className="site-container">
-        <SectionHeader index="01" eyebrow="Editorial" title="Latest Stories" action={{ to: '/stories', label: 'View All Stories' }} />
+        <SectionHeader eyebrow="Editorial" title="Latest Stories" action={{ to: '/stories', label: 'View All Stories' }} />
         <div className="wp-stories" data-testid="latest-stories">
           {stories.map((story) => {
             const excerpt = makeExcerpt(story.content);

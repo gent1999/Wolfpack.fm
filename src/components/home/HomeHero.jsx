@@ -59,7 +59,7 @@ function HomeHero({ story, storiesReady }) {
             className="wp-embed"
             playlistId={PLAYLIST_ID}
             title="Wolfpack Radio playlist on Spotify"
-            height={352}
+            height={152}
             theme="0"
           />
 

@@ -44,7 +44,7 @@ function FeaturedArtist({ track, artists }) {
   return (
     <section className="wp-sec" aria-label="Featured Artist">
       <div className="site-container">
-        <SectionHeader index="03" eyebrow="Starred on Wolfpack Radio" title="Featured Artist" />
+        <SectionHeader eyebrow="Starred on Wolfpack Radio" title="Featured Artist" />
         <div className={track && roster.length ? 'wp-spotlight' : 'wp-spotlight wp-spotlight--single'}>
           {track && (
             <article className="wp-artist" data-testid="featured-artist">

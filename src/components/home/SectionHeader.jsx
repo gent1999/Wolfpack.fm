@@ -1,10 +1,9 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 
-function SectionHeader({ index, eyebrow, title, action }) {
+function SectionHeader({ eyebrow, title, action }) {
   return (
     <div className="wp-sec__head">
-      <span className="wp-sec__index" aria-hidden="true">{index}</span>
       <div className="wp-sec__titles">
         <span className="wp-eyebrow">{eyebrow}</span>
         <h2 className="wp-sec__title">{title}</h2>

@@ -8,7 +8,7 @@ function InRotation({ tracks }) {
   return (
     <section className="wp-sec wp-sec--band" aria-label="In Rotation">
       <div className="site-container">
-        <SectionHeader index="02" eyebrow="Wolfpack Radio" title="In Rotation" action={{ to: '/radio', label: 'View Full Rotation' }} />
+        <SectionHeader eyebrow="Wolfpack Radio" title="In Rotation" action={{ to: '/radio', label: 'View Full Rotation' }} />
         <div className="wp-rotation" data-testid="rotation">
           {tracks.map((track, index) => (
             <div key={track.id} className="wp-rotation__item">
