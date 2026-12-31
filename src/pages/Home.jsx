@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import WolfpackBanner from '../components/home/WolfpackBanner.jsx';
-import FeaturedStory from '../components/home/FeaturedStory.jsx';
+import RotationTicker from '../components/home/RotationTicker.jsx';
+import StoryCarousel from '../components/home/StoryCarousel.jsx';
+import TrackOfTheDay from '../components/home/TrackOfTheDay.jsx';
 import LatestStories from '../components/home/LatestStories.jsx';
 import RadioSidebar from '../components/home/RadioSidebar.jsx';
 import FeaturedArtist from '../components/home/FeaturedArtist.jsx';
@@ -33,19 +35,21 @@ function Home() {
   const tracks = useList('/api/radio-tracks', 'tracks');
   const artists = useList('/api/artists', 'artists');
 
-  const featuredStory = articles.items[0] || null;
+  const carouselStories = articles.items.slice(0, 5);
   const latestStories = articles.items.slice(1, 4);
   const starredTrack = tracks.items.find((track) => track.featured) || null;
 
   return (
     <main className="page-main wp-home" aria-label="Home">
       <WolfpackBanner />
+      <RotationTicker tracks={tracks.items} />
       <div className="site-container wp-layout">
         <div className="wp-layout__main">
-          <FeaturedStory story={featuredStory} />
+          <StoryCarousel stories={carouselStories} />
+          <TrackOfTheDay track={starredTrack} source="starred" />
           <LatestStories stories={latestStories} />
         </div>
-        <RadioSidebar tracks={tracks.items.slice(0, 4)} />
+        <RadioSidebar />
       </div>
       <FeaturedArtist track={starredTrack} artists={artists.items} />
     </main>

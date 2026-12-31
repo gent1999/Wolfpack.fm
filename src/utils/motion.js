@@ -1,0 +1,20 @@
+import { useEffect, useState } from 'react';
+
+const QUERY = '(prefers-reduced-motion: reduce)';
+
+export function prefersReducedMotion() {
+  return typeof window !== 'undefined' && window.matchMedia?.(QUERY).matches;
+}
+
+// Tracks the OS "reduce motion" setting live, so autoplay stops if it changes.
+export function useReducedMotion() {
+  const [reduced, setReduced] = useState(prefersReducedMotion);
+  useEffect(() => {
+    const mq = window.matchMedia?.(QUERY);
+    if (!mq) return undefined;
+    const onChange = () => setReduced(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+  return reduced;
+}
