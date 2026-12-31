@@ -109,11 +109,57 @@ html:has(.wp-home) body {
 
 .wp-banner__bars {
   position: absolute;
-  right: 4px;
+  right: 10px;
   bottom: 8px;
   width: 30%;
-  height: 64%;
-  opacity: 0.72;
+  height: 74%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 3px;
+  filter: drop-shadow(0 0 6px rgba(40, 120, 255, 0.75));
+}
+
+.wp-eq {
+  flex: 1 1 0;
+  max-width: 7px;
+  background: linear-gradient(180deg, #7fb4ff 0%, #2f86ff 30%, #1a5cff 100%);
+  box-shadow: 0 0 8px rgba(47, 134, 255, 0.55);
+  transform-origin: 50% 100%;
+  will-change: transform;
+  animation: wp-eq-a 0.8s ease-in-out infinite alternate;
+}
+
+.wp-eq--b {
+  animation-name: wp-eq-b;
+}
+
+.wp-eq--c {
+  animation-name: wp-eq-c;
+}
+
+@keyframes wp-eq-a {
+  0% { transform: scaleY(0.18); }
+  30% { transform: scaleY(0.95); }
+  55% { transform: scaleY(0.45); }
+  80% { transform: scaleY(0.8); }
+  100% { transform: scaleY(0.3); }
+}
+
+@keyframes wp-eq-b {
+  0% { transform: scaleY(0.55); }
+  25% { transform: scaleY(0.2); }
+  50% { transform: scaleY(1); }
+  75% { transform: scaleY(0.35); }
+  100% { transform: scaleY(0.7); }
+}
+
+@keyframes wp-eq-c {
+  0% { transform: scaleY(0.35); }
+  35% { transform: scaleY(0.75); }
+  60% { transform: scaleY(0.15); }
+  85% { transform: scaleY(1); }
+  100% { transform: scaleY(0.5); }
 }
 
 .wp-banner__brand {
@@ -941,6 +987,11 @@ html:has(.wp-home) .navbar {
   .wp-card:focus-visible .wp-card__img {
     transform: none;
   }
+
+  .wp-eq {
+    transform: scaleY(0.6);
+    will-change: auto;
+  }
 }
 
 /* ---------- responsive ---------- */
@@ -1035,9 +1086,14 @@ html:has(.wp-home) .navbar {
   }
 
   .wp-banner__bars {
-    width: 34%;
+    width: 28%;
     height: 50%;
-    opacity: 0.35;
+    gap: 2px;
+    opacity: 0.6;
+  }
+
+  .wp-eq:nth-child(2n) {
+    display: none;
   }
 
   .wp-banner__wolf {

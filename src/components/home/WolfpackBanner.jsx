@@ -3,25 +3,31 @@ import wolfPic5 from '../../assets/wolf_pic5.jpg';
 import forestPic1 from '../../assets/forest_pic1.jpg';
 import { prefersReducedMotion } from '../../utils/motion.js';
 
-// Static frequency bars on the right side of the banner (deterministic heights).
-const BARS = Array.from({ length: 46 }, (_, i) => {
-  const v = 0.45 * Math.abs(Math.sin(i * 0.55 + 0.4)) + 0.35 * Math.abs(Math.sin(i * 0.19 + 1.1)) + 0.2 * Math.abs(Math.sin(i * 1.9));
-  return 0.12 + 0.82 * v;
+// Equalizer bars on the right side of the banner. Each bar has its own
+// peak height, tempo and phase (deterministic, so no layout shift between
+// renders) and bounces with a GPU-only scaleY animation; they hold still
+// under reduced motion.
+const BARS = Array.from({ length: 44 }, (_, i) => {
+  const wave = 0.5 * Math.abs(Math.sin(i * 0.55 + 0.4)) + 0.3 * Math.abs(Math.sin(i * 0.19 + 1.1)) + 0.2 * Math.abs(Math.sin(i * 1.9));
+  return {
+    peak: 0.35 + 0.65 * wave,
+    dur: 0.62 + ((i * 37) % 11) * 0.07,
+    delay: -((i * 53) % 17) * 0.09,
+    variant: 'abc'[(i * 7) % 3],
+  };
 });
 
 function FrequencyBars() {
   return (
-    <svg className="wp-banner__bars" viewBox="0 0 460 100" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="wp-bar-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#2a6bff" />
-          <stop offset="1" stopColor="#1240c8" />
-        </linearGradient>
-      </defs>
-      {BARS.map((h, i) => (
-        <rect key={i} x={i * 10 + 3} y={100 - h * 100} width="4.2" height={h * 100} fill="url(#wp-bar-fill)" />
+    <div className="wp-banner__bars" aria-hidden="true">
+      {BARS.map((bar, i) => (
+        <span
+          key={i}
+          className={`wp-eq wp-eq--${bar.variant}`}
+          style={{ height: `${(bar.peak * 100).toFixed(1)}%`, animationDuration: `${bar.dur.toFixed(2)}s`, animationDelay: `${bar.delay.toFixed(2)}s` }}
+        />
       ))}
-    </svg>
+    </div>
   );
 }
 
