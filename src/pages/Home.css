@@ -1,25 +1,699 @@
-/* Shared backdrop for Latest Stories + Featured Artists: one forest photo
-   with the same midnight-blue glow used elsewhere on the site, instead of
-   each section carrying its own separate ambient gradient. */
-.home-backdrop {
-  position: relative;
+/* Wolfpack.fm homepage: radio + publication. Every rule is scoped to .wp-home
+   (or uses a wp- prefix) so the Radio, Stories and Artists pages are untouched.
+   Hard rule for this page: square corners everywhere. */
+
+.wp-home {
+  --wp-line: #1f2538;
+  --wp-line-blue: rgba(59, 130, 246, 0.35);
+  --wp-panel: rgba(10, 13, 24, 0.92);
+  /* background of Spotify's dark (theme=0) embed; painted behind the iframes
+     so their built-in rounded corners read as square */
+  --wp-spotify-dark: #282828;
 }
 
-.home-backdrop::before {
-  content: '';
+.wp-home *,
+.wp-home *::before,
+.wp-home *::after {
+  border-radius: 0 !important;
+}
+
+/* ---------- shared atoms ---------- */
+
+.wp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.wp-tag {
+  display: inline-block;
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 3px 8px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-bg);
+  background: var(--color-accent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wp-meta {
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+  color: var(--color-text-muted);
+}
+
+.wp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.wp-btn--primary {
+  background: var(--color-accent);
+  color: #fff;
+  border-color: var(--color-accent);
+}
+
+.wp-btn--primary:hover {
+  background: #fff;
+  color: var(--color-bg);
+  border-color: #fff;
+}
+
+.wp-btn--ghost {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--wp-line-blue);
+}
+
+.wp-btn--ghost:hover {
+  border-color: var(--color-accent);
+  background: rgba(59, 130, 246, 0.12);
+}
+
+/* Spotify embeds: flat dark theme, square frame */
+.wp-home .spotify-playlist-embed.wp-embed {
+  background: var(--wp-spotify-dark);
+  border: 1px solid var(--wp-line);
+  box-shadow: none;
+}
+
+.wp-home iframe {
+  background: var(--wp-spotify-dark);
+}
+
+/* ---------- hero ---------- */
+
+.wp-hero {
+  position: relative;
+  overflow: hidden;
+  /* bleed the photo up behind the translucent sticky navbar */
+  margin-top: calc(-1 * var(--navbar-height));
+  padding-top: var(--navbar-height);
+  border-bottom: 1px solid var(--wp-line-blue);
+}
+
+.wp-hero__bg {
   position: absolute;
   inset: 0;
-  z-index: -1;
-  background-image: linear-gradient(180deg, rgba(6, 7, 13, 0.8) 0%, rgba(6, 7, 13, 0.88) 45%, rgba(6, 7, 13, 0.94) 100%),
-    radial-gradient(ellipse 900px 640px at 12% 8%, rgba(59, 130, 246, 0.22), transparent 60%),
-    radial-gradient(ellipse 900px 640px at 92% 55%, rgba(59, 130, 246, 0.16), transparent 60%),
-    url('../assets/forest_pic3.jpg');
-  background-size: cover;
-  background-position: center center;
   background-repeat: no-repeat;
-  /* Fade in below the hero and back out before the footer so the photo
-     reads as ambient atmosphere, not a hard-edged panel. */
-  mask-image: linear-gradient(to bottom, transparent, black 80px, black calc(100% - 120px), transparent);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, black 80px, black calc(100% - 120px), transparent);
-  pointer-events: none;
+  background-size: 100% 100%, 100% 100%, cover;
+  background-position: 0 0, 0 0, center 30%;
+  background-image: linear-gradient(90deg, rgba(6, 7, 13, 0.55) 0%, rgba(6, 7, 13, 0.25) 45%, rgba(6, 7, 13, 0.8) 100%),
+    linear-gradient(180deg, rgba(6, 7, 13, 0.6) 0, rgba(6, 7, 13, 0.2) 30%, rgba(6, 7, 13, 0.45) 70%, #06070d 100%),
+    var(--hero-bg-image);
+  filter: grayscale(1);
+}
+
+.wp-hero__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  padding-top: 24px;
+  padding-bottom: 32px;
+}
+
+.wp-hero__radio,
+.wp-hero__story {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.wp-hero__radio {
+  padding: 18px;
+  background: rgba(6, 7, 13, 0.55);
+  border: 1px solid var(--wp-line-blue);
+  border-top: 3px solid var(--color-accent);
+  backdrop-filter: blur(2px);
+}
+
+.wp-hero__title {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 3.2vw + 1rem, 4rem);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.wp-hero__title span {
+  color: var(--color-accent);
+}
+
+.wp-hero__copy {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #b9bdc8;
+}
+
+.wp-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.wp-hero__story-label {
+  display: none;
+}
+
+/* featured story card */
+.wp-feature {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  background: var(--wp-panel);
+  border: 1px solid var(--wp-line-blue);
+  border-top: 3px solid #fff;
+  transition: border-color var(--transition-fast);
+}
+
+.wp-feature:hover {
+  border-color: var(--color-accent);
+}
+
+.wp-feature__media {
+  position: relative;
+  height: clamp(240px, 26vw, 340px);
+  overflow: hidden;
+  background: #000;
+  border-bottom: 1px solid var(--wp-line);
+}
+
+.wp-feature__backdrop {
+  position: absolute;
+  inset: -24px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(22px) brightness(0.45) saturate(0.8);
+}
+
+.wp-feature__img {
+  position: relative;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.wp-feature__flag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 6px 10px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-bg);
+  background: #fff;
+}
+
+.wp-feature__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  padding: 18px;
+}
+
+.wp-feature__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.35rem, 1.2vw + 0.9rem, 1.9rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.wp-feature__excerpt {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.wp-feature__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--wp-line);
+}
+
+.wp-feature__read {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+
+.wp-feature--empty {
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px;
+}
+
+/* ---------- sections ---------- */
+
+.wp-sec {
+  padding: 36px 0;
+}
+
+.wp-sec--band {
+  background: linear-gradient(180deg, rgba(14, 18, 32, 0.9), rgba(6, 7, 13, 0.9));
+  border-top: 1px solid var(--wp-line);
+  border-bottom: 1px solid var(--wp-line);
+}
+
+.wp-sec__head {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.wp-sec__index {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-accent);
+}
+
+.wp-sec__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wp-sec__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.6rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.wp-sec__rule {
+  flex: 1;
+  height: 1px;
+  margin-bottom: 6px;
+  background: var(--wp-line);
+}
+
+.wp-sec__action {
+  padding: 9px 14px;
+}
+
+/* latest stories */
+.wp-stories {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.wp-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--wp-line);
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.wp-card:hover {
+  border-color: var(--color-accent);
+}
+
+.wp-card__media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #000;
+  border-bottom: 1px solid var(--wp-line);
+}
+
+.wp-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms ease;
+}
+
+.wp-card:hover .wp-card__img {
+  transform: scale(1.03);
+}
+
+.wp-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  padding: 14px 16px 16px;
+}
+
+.wp-card__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-text);
+}
+
+.wp-card__excerpt {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+.wp-card__meta {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+/* in rotation */
+.wp-rotation {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+
+.wp-rotation__item {
+  min-width: 0;
+  padding: 10px 12px 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--wp-line);
+  border-left: 3px solid var(--color-accent);
+}
+
+.wp-rotation__item .spotify-track-embed {
+  gap: 8px;
+}
+
+.wp-rotation__item .spotify-track-embed__frame,
+.wp-rotation__item .spotify-track-embed__placeholder {
+  border-radius: 0;
+}
+
+/* featured artist */
+.wp-spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 18px;
+}
+
+.wp-spotlight--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.wp-artist {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  background: var(--color-surface);
+  border: 1px solid var(--wp-line);
+  border-top: 3px solid var(--color-accent);
+}
+
+.wp-artist__art {
+  aspect-ratio: 1 / 1;
+  background: #000;
+  border-right: 1px solid var(--wp-line);
+}
+
+.wp-artist__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wp-artist__fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent);
+}
+
+.wp-artist__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.wp-artist__name {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 2vw + 1rem, 2.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.wp-artist__track {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.wp-artist__blurb {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.wp-artist__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.wp-roster {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--wp-line);
+  border-top: 3px solid #fff;
+}
+
+.wp-roster__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--wp-line);
+}
+
+.wp-roster__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.wp-roster__all:hover {
+  color: var(--color-text);
+}
+
+.wp-roster__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--wp-line);
+  transition: background-color var(--transition-fast);
+}
+
+.wp-roster__list li:last-child .wp-roster__item {
+  border-bottom: 0;
+}
+
+.wp-roster__item:hover {
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.wp-roster__thumb {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--wp-line);
+  color: var(--color-accent);
+}
+
+.wp-roster__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);
+}
+
+.wp-roster__item:hover .wp-roster__thumb img {
+  filter: none;
+}
+
+.wp-roster__name {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  text-transform: uppercase;
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wp-roster__arrow {
+  color: var(--color-accent);
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 1100px) {
+  .wp-spotlight {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wp-roster__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wp-roster__list li:nth-last-child(-n + 2) .wp-roster__item {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 960px) {
+  .wp-hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wp-hero__story-label {
+    display: inline-flex;
+  }
+
+}
+
+@media (max-width: 760px) {
+  .wp-stories {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .wp-rotation {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wp-artist {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wp-artist__art {
+    border-right: 0;
+    border-bottom: 1px solid var(--wp-line);
+    max-height: 360px;
+  }
+
+  .wp-roster__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wp-roster__list li:nth-last-child(2) .wp-roster__item {
+    border-bottom: 1px solid var(--wp-line);
+  }
+}
+
+@media (max-width: 640px) {
+  .wp-hero__grid {
+    padding-top: 16px;
+    padding-bottom: 24px;
+    gap: 18px;
+  }
+
+  .wp-hero__radio {
+    padding: 14px;
+  }
+
+  .wp-sec {
+    padding: 28px 0;
+  }
+
+  .wp-sec__head {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .wp-sec__index {
+    font-size: 1.9rem;
+  }
+
+  .wp-sec__rule {
+    display: none;
+  }
+
+  .wp-sec__action {
+    width: 100%;
+    order: 5;
+  }
+
+
+  .wp-hero__actions .wp-btn {
+    flex: 1 1 100%;
+  }
+
+  .wp-feature__foot {
+    flex-wrap: wrap;
+  }
 }

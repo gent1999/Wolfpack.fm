@@ -4,10 +4,12 @@ import { Menu, Search } from 'lucide-react';
 import MobileNav from './MobileNav.jsx';
 import './Navbar.css';
 
+// Radio and Stories are the two halves of the site, so they lead the nav
+// with equal weight (see .navbar__link--primary).
 const NAV_LINKS = [
-  { label: 'Radio', to: '/radio' },
+  { label: 'Radio', to: '/radio', primary: true },
+  { label: 'Stories', to: '/stories', primary: true },
   { label: 'Artists', to: '/artists' },
-  { label: 'Stories', to: '/stories' },
   { label: 'Submit', to: '/submit' },
 ];
 
@@ -40,12 +42,14 @@ function Navbar() {
 
         <nav className="navbar__nav" aria-label="Primary">
           <ul className="navbar__links">
-            {NAV_LINKS.map(({ label, to }) => (
+            {NAV_LINKS.map(({ label, to, primary }) => (
               <li key={to}>
                 <NavLink
                   to={to}
                   className={({ isActive }) =>
-                    isActive ? 'navbar__link navbar__link--active' : 'navbar__link'
+                    ['navbar__link', primary && 'navbar__link--primary', isActive && 'navbar__link--active']
+                      .filter(Boolean)
+                      .join(' ')
                   }
                 >
                   {label}
