@@ -1,39 +1,68 @@
+import { useEffect, useRef } from 'react';
 import wolfPic5 from '../../assets/wolf_pic5.jpg';
+import { prefersReducedMotion } from '../../utils/motion.js';
 
-// Deterministic waveform (no randomness, so it never shifts between renders).
-const BARS = Array.from({ length: 140 }, (_, i) => {
-  const v =
-    0.5 * Math.abs(Math.sin(i * 0.37)) + 0.3 * Math.abs(Math.sin(i * 0.11 + 1.3)) + 0.2 * Math.abs(Math.sin(i * 1.7));
-  return 0.12 + 0.88 * v;
-});
-
-// Bars are split into three groups that "breathe" at different speeds, and the
-// strip drifts sideways on a loop (two identical copies side by side). Both are
-// plain CSS animations, switched off under prefers-reduced-motion.
-function Waveform() {
-  return (
-    <svg className="wp-wave__svg" viewBox="0 0 700 60" preserveAspectRatio="none" aria-hidden="true">
-      {[0, 1, 2].map((g) => (
-        <g key={g} className={`wp-wave__g wp-wave__g--${g}`}>
-          {BARS.map((h, i) =>
-            i % 3 === g ? <rect key={i} x={i * 5 + 1} y={30 - h * 28} width="2.4" height={h * 56} /> : null,
-          )}
-        </g>
-      ))}
-    </svg>
-  );
+// Background-only parallax: the wolf photo drifts a little with page scroll
+// (and, on mouse devices, a few pixels toward the pointer). The logo and type
+// never move. One transform per animation frame, nothing under reduced motion.
+function useBannerParallax(sectionRef, bgRef) {
+  useEffect(() => {
+    const section = sectionRef.current;
+    const bg = bgRef.current;
+    if (!section || !bg || prefersReducedMotion()) return undefined;
+    let raf = 0;
+    let px = 0;
+    let py = 0;
+    const apply = () => {
+      raf = 0;
+      const h = section.offsetHeight || 1;
+      const scroll = Math.min(window.scrollY, h);
+      bg.style.transform = `translate3d(${(px * 10).toFixed(2)}px, ${(scroll * 0.22 + py * 6).toFixed(2)}px, 0) scale(1.08)`;
+    };
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(apply);
+    };
+    const onMove = (e) => {
+      const r = section.getBoundingClientRect();
+      px = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      py = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      queue();
+    };
+    const onLeave = () => {
+      px = 0;
+      py = 0;
+      queue();
+    };
+    const fine = window.matchMedia?.('(pointer: fine)').matches;
+    window.addEventListener('scroll', queue, { passive: true });
+    if (fine) {
+      section.addEventListener('mousemove', onMove);
+      section.addEventListener('mouseleave', onLeave);
+    }
+    apply();
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', queue);
+      section.removeEventListener('mousemove', onMove);
+      section.removeEventListener('mouseleave', onLeave);
+      bg.style.transform = '';
+    };
+  }, [sectionRef, bgRef]);
 }
 
 function WolfpackBanner() {
+  const sectionRef = useRef(null);
+  const bgRef = useRef(null);
+  useBannerParallax(sectionRef, bgRef);
   return (
-    <section className="wp-banner" aria-label="Wolfpack.fm">
-      <div className="wp-banner__bg" style={{ '--banner-image': `url(${wolfPic5})` }} aria-hidden="true" />
-      <div className="wp-banner__wave" aria-hidden="true">
-        <div className="wp-wave__track">
-          <Waveform />
-          <Waveform />
-        </div>
+    <section className="wp-banner" ref={sectionRef} aria-label="Wolfpack.fm">
+      <div className="wp-banner__photo" aria-hidden="true">
+        <div className="wp-banner__bg" ref={bgRef} style={{ '--banner-image': `url(${wolfPic5})` }} />
       </div>
+      {/* two soft fog banks drifting on long, out-of-step loops */}
+      <div className="wp-fog wp-fog--a" aria-hidden="true" />
+      <div className="wp-fog wp-fog--b" aria-hidden="true" />
+      <div className="wp-banner__shade" aria-hidden="true" />
       <div className="site-container wp-banner__inner">
         <img src="/wolf_favicon.png" alt="" className="wp-banner__logo" width="64" height="64" />
         <div>
