@@ -1,6 +1,6 @@
-/* Wolfpack.fm homepage: radio + publication. Every rule is scoped to .wp-home
-   (or uses a wp- prefix) so the Radio, Stories and Artists pages are untouched.
-   Hard rule for this page: square corners everywhere. */
+/* Wolfpack.fm homepage: compact banner, 70/30 editorial + radio layout, then
+   Featured Artist. Every rule is scoped to .wp-home (or a wp- class) so the
+   Radio, Stories and Artists pages are untouched. Square corners everywhere. */
 
 .wp-home {
   /* One fluid content width shared by every homepage section, interpolated
@@ -13,10 +13,10 @@
      Font sizes below are in em so they all follow this one value. */
   font-size: clamp(16px, 0.42vw + 10px, 19px);
   --wp-line: #1f2538;
-  --wp-line-blue: rgba(59, 130, 246, 0.35);
-  --wp-panel: rgba(10, 13, 24, 0.92);
-  /* background of Spotify's dark (theme=0) embed; painted behind the iframes
-     so their built-in rounded corners read as square */
+  --wp-panel: #0a0d18;
+  --wp-gap: 18px;
+  /* background of Spotify's dark (theme=0) embed; painted behind the iframe
+     so its built-in rounded corners read as square */
   --wp-spotify-dark: #282828;
 }
 
@@ -60,11 +60,11 @@
   align-self: flex-start;
   max-width: 100%;
   padding: 3px 8px;
-  font-size: 0.66em;
+  font-size: 0.64em;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-bg);
+  color: #fff;
   background: var(--color-accent);
   white-space: nowrap;
   overflow: hidden;
@@ -82,7 +82,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 9px 15px;
+  padding: 10px 16px;
   font-size: 0.7em;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -92,13 +92,19 @@
   transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 }
 
+.wp-btn--block {
+  display: flex;
+  width: 100%;
+}
+
 .wp-btn--primary {
   background: var(--color-accent);
   color: #fff;
   border-color: var(--color-accent);
 }
 
-.wp-btn--primary:hover {
+.wp-btn--primary:hover,
+a:hover > .wp-hero-story__body .wp-btn--primary {
   background: #fff;
   color: var(--color-bg);
   border-color: #fff;
@@ -107,245 +113,194 @@
 .wp-btn--ghost {
   background: transparent;
   color: var(--color-text);
-  border-color: var(--wp-line-blue);
+  border-color: #3a4258;
 }
 
 .wp-btn--ghost:hover {
-  border-color: var(--color-accent);
-  background: rgba(59, 130, 246, 0.12);
-}
-
-/* Spotify embeds: flat dark theme, square frame */
-.wp-home .spotify-playlist-embed.wp-embed {
-  background: var(--wp-spotify-dark);
-  border: 1px solid var(--wp-line);
-  box-shadow: none;
+  border-color: #fff;
 }
 
 .wp-home iframe {
   background: var(--wp-spotify-dark);
 }
 
-/* Spotify's playlist player has two real layouts: compact (152px) and full
-   (352px, with the track list). Big screens have the height for the full one. */
-.wp-home .wp-embed .spotify-playlist-embed__frame {
-  height: 152px;
-}
+/* ---------- banner ---------- */
 
-@media (min-width: 1800px) and (min-height: 960px) {
-  .wp-home .wp-embed .spotify-playlist-embed__frame {
-    height: 352px;
-  }
-}
-
-/* ---------- hero ---------- */
-
-.wp-hero {
+.wp-banner {
   position: relative;
   overflow: hidden;
   /* bleed the photo up behind the translucent sticky navbar */
   margin-top: calc(-1 * var(--navbar-height));
   padding-top: var(--navbar-height);
-  border-bottom: 1px solid var(--wp-line-blue);
+  border-bottom: 1px solid var(--wp-line);
+  background: #000;
 }
 
-.wp-hero__bg {
+.wp-banner__bg {
   position: absolute;
   inset: 0;
-  background-repeat: no-repeat;
+  background-image: linear-gradient(90deg, rgba(6, 7, 13, 0.92) 0%, rgba(6, 7, 13, 0.55) 45%, rgba(6, 7, 13, 0.85) 100%),
+    linear-gradient(180deg, rgba(6, 7, 13, 0.5) 0%, rgba(6, 7, 13, 0.2) 50%, rgba(6, 7, 13, 0.9) 100%),
+    var(--banner-image);
   background-size: 100% 100%, 100% 100%, cover;
-  background-position: 0 0, 0 0, center 30%;
-  background-image: linear-gradient(90deg, rgba(6, 7, 13, 0.55) 0%, rgba(6, 7, 13, 0.25) 45%, rgba(6, 7, 13, 0.8) 100%),
-    linear-gradient(180deg, rgba(6, 7, 13, 0.6) 0, rgba(6, 7, 13, 0.2) 30%, rgba(6, 7, 13, 0.45) 70%, #06070d 100%),
-    var(--hero-bg-image);
+  background-position: 0 0, 0 0, center 32%;
+  background-repeat: no-repeat;
   filter: grayscale(1);
 }
 
-.wp-hero__grid {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 18px;
-  padding-top: 16px;
-  padding-bottom: 22px;
+.wp-banner__wave {
+  position: absolute;
+  right: 0;
+  bottom: 14px;
+  width: min(62%, 980px);
+  height: 46%;
+  fill: var(--color-accent);
+  opacity: 0.32;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 85%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 30%, #000 85%, transparent);
+  pointer-events: none;
 }
 
-.wp-hero__radio,
-.wp-hero__story {
+.wp-banner__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: clamp(130px, 11vw, 200px);
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+.wp-banner__logo {
+  width: clamp(48px, 4.2vw, 76px);
+  height: auto;
+  flex-shrink: 0;
+}
+
+.wp-banner__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.1em, 3.4vw, 4.4em);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.wp-banner__tagline {
+  margin-top: 8px;
+  font-size: 0.82em;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #c3c7d1;
+}
+
+/* ---------- 70 / 30 layout ---------- */
+
+.wp-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+  gap: var(--wp-gap);
+  align-items: start;
+  padding-top: var(--wp-gap);
+  padding-bottom: 8px;
+}
+
+.wp-layout__main {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--wp-gap);
   min-width: 0;
 }
 
-.wp-hero__radio {
-  padding: 14px 16px 16px;
-  background: rgba(6, 7, 13, 0.55);
-  border: 1px solid var(--wp-line-blue);
-  border-top: 3px solid var(--color-accent);
-  backdrop-filter: blur(2px);
-}
-
-.wp-hero__title {
-  margin-top: 4px;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 2.75em; /* 44px at the 16px base */
-  line-height: 0.9;
-  letter-spacing: -0.035em;
-  text-transform: uppercase;
-  color: var(--color-text);
-}
-
-.wp-hero__title span {
-  color: var(--color-accent);
-}
-
-.wp-hero__copy {
-  margin-top: 6px;
-  font-size: 0.88em;
-  line-height: 1.5;
-  color: #b9bdc8;
-}
-
-.wp-hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.wp-hero__story-label {
-  display: none;
-}
-
-/* featured story card */
-.wp-feature {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  background: var(--wp-panel);
-  border: 1px solid var(--wp-line-blue);
-  border-top: 3px solid #fff;
-  transition: border-color var(--transition-fast);
-}
-
-.wp-feature:hover {
-  border-color: var(--color-accent);
-}
-
-.wp-feature__media {
+/* featured story: cinematic image, text over a dark gradient */
+.wp-hero-story {
   position: relative;
-  flex: 1 1 auto;
-  min-height: 150px;
+  display: block;
+  aspect-ratio: 16 / 9;
+  max-height: 72vh;
+  width: 100%;
   overflow: hidden;
   background: #000;
-  border-bottom: 1px solid var(--wp-line);
+  border: 1px solid var(--wp-line);
 }
 
-.wp-feature__backdrop {
-  position: absolute;
-  inset: -24px;
-  background-size: cover;
-  background-position: center;
-  filter: blur(22px) brightness(0.45) saturate(0.8);
-}
-
-.wp-feature__img {
+.wp-hero-story__img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center 30%;
+  transition: transform 400ms ease, filter 400ms ease;
 }
 
-.wp-feature__flag {
+.wp-hero-story:hover .wp-hero-story__img {
+  filter: brightness(1.08);
+}
+
+.wp-hero-story__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 7, 13, 0) 25%, rgba(6, 7, 13, 0.6) 55%, rgba(6, 7, 13, 0.96) 100%),
+    linear-gradient(90deg, rgba(6, 7, 13, 0.55) 0%, rgba(6, 7, 13, 0) 65%);
+}
+
+.wp-hero-story__body {
   position: absolute;
   left: 0;
-  top: 0;
-  z-index: 1;
-  padding: 5px 9px;
-  font-size: 0.62em;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-bg);
-  background: #fff;
-}
-
-.wp-feature__body {
+  right: 0;
+  bottom: 0;
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  flex: 0 0 auto;
-  padding: 12px 14px;
+  gap: 9px;
+  padding: clamp(16px, 2vw, 30px);
+  max-width: 860px;
 }
 
-.wp-feature__title {
+.wp-hero-story__title {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(1.15em, 0.6vw + 0.9em, 1.4em);
-  line-height: 1.08;
-  letter-spacing: -0.015em;
+  font-size: clamp(1.45em, 1.7vw + 0.6em, 2.5em);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
-  color: var(--color-text);
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
 }
 
-.wp-feature__excerpt {
-  font-size: 0.86em;
+.wp-hero-story__excerpt {
+  font-size: 0.92em;
   line-height: 1.5;
-  color: var(--color-text-secondary);
+  color: #d0d3db;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-.wp-feature__foot {
+.wp-hero-story__foot {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 2px;
-  padding-top: 9px;
-  border-top: 1px solid var(--wp-line);
-}
-
-.wp-feature__read {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.74em;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-  white-space: nowrap;
-}
-
-.wp-feature--empty {
-  justify-content: space-between;
   gap: 16px;
-  padding: 18px;
+  flex-wrap: wrap;
+  margin-top: 4px;
 }
 
-/* ---------- sections ---------- */
-
-.wp-sec {
-  padding: 22px 0;
+.wp-hero-story__meta {
+  font-size: 0.78em;
+  letter-spacing: 0.03em;
+  color: #aeb3bf;
 }
 
-.wp-sec--band {
-  background: linear-gradient(180deg, rgba(14, 18, 32, 0.9), rgba(6, 7, 13, 0.9));
-  border-top: 1px solid var(--wp-line);
-  border-bottom: 1px solid var(--wp-line);
-}
-
+/* section headers */
 .wp-sec__head {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   gap: 14px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .wp-sec__titles {
@@ -357,8 +312,9 @@
 .wp-sec__title {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 1.3em;
+  font-size: 1.2em;
   line-height: 1;
+  white-space: nowrap;
   letter-spacing: -0.01em;
   text-transform: uppercase;
   color: var(--color-text);
@@ -367,12 +323,23 @@
 .wp-sec__rule {
   flex: 1;
   height: 1px;
-  margin-bottom: 6px;
   background: var(--wp-line);
 }
 
 .wp-sec__action {
-  padding: 7px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.wp-sec__action:hover {
+  color: #fff;
 }
 
 /* latest stories */
@@ -385,17 +352,17 @@
 .wp-card {
   display: flex;
   flex-direction: column;
-  background: var(--color-surface);
+  background: var(--wp-panel);
   border: 1px solid var(--wp-line);
-  transition: border-color var(--transition-fast), transform var(--transition-fast);
+  transition: border-color var(--transition-fast);
 }
 
 .wp-card:hover {
-  border-color: var(--color-accent);
+  border-color: #3a4258;
 }
 
 .wp-card__media {
-  aspect-ratio: 2 / 1;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   background: #000;
   border-bottom: 1px solid var(--wp-line);
@@ -405,11 +372,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 300ms ease;
-}
-
-.wp-card:hover .wp-card__img {
-  transform: scale(1.03);
 }
 
 .wp-card__body {
@@ -417,18 +379,25 @@
   flex-direction: column;
   gap: 6px;
   flex: 1;
-  padding: 11px 13px 12px;
+  padding: 10px 12px 12px;
 }
 
 .wp-card__title {
-  font-size: 0.98em;
+  font-size: 0.92em;
   font-weight: 700;
   line-height: 1.3;
   color: var(--color-text);
 }
 
+.wp-card:hover .wp-card__title {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 3px;
+}
+
 .wp-card__excerpt {
-  font-size: 0.82em;
+  font-size: 0.8em;
   line-height: 1.5;
   color: var(--color-text-secondary);
   display: -webkit-box;
@@ -442,28 +411,132 @@
   padding-top: 4px;
 }
 
-/* in rotation */
-.wp-rotation {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+/* ---------- radio sidebar ---------- */
+
+.wp-radio {
+  display: flex;
+  flex-direction: column;
   gap: 12px;
-}
-
-.wp-rotation__item {
   min-width: 0;
-  padding: 8px 10px 10px;
-  background: var(--color-surface);
+  padding: 14px;
+  background: var(--wp-panel);
   border: 1px solid var(--wp-line);
-  border-left: 3px solid var(--color-accent);
 }
 
-.wp-rotation__item .spotify-track-embed {
-  gap: 6px;
+.wp-radio__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.4em, 1.1vw + 0.6em, 1.9em);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #fff;
 }
 
-.wp-rotation__item .spotify-track-embed__frame,
-.wp-rotation__item .spotify-track-embed__placeholder {
-  border-radius: 0;
+.wp-radio__title span {
+  color: var(--color-accent);
+}
+
+.wp-home .spotify-playlist-embed.wp-embed {
+  background: var(--wp-spotify-dark);
+  border: 1px solid var(--wp-line);
+  box-shadow: none;
+}
+
+.wp-radio__rotation {
+  padding-top: 2px;
+}
+
+.wp-radio__sub {
+  padding-bottom: 8px;
+  margin-bottom: 2px;
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--wp-line);
+}
+
+.wp-tracks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wp-tracks li + li .wp-track {
+  border-top: 1px solid var(--wp-line);
+}
+
+.wp-track {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 0;
+  min-width: 0;
+}
+
+a.wp-track:hover .wp-track__title {
+  color: var(--color-accent);
+}
+
+.wp-track__art {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--wp-line);
+  color: var(--color-text-muted);
+}
+
+.wp-track__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wp-track__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wp-track__title,
+.wp-track__artist {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wp-track__title {
+  font-size: 0.88em;
+  font-weight: 700;
+  color: var(--color-text);
+  transition: color var(--transition-fast);
+}
+
+.wp-track__artist {
+  font-size: 0.76em;
+  color: var(--color-text-secondary);
+}
+
+/* desktop: the radio panel follows the reader down the editorial column */
+@media (min-width: 1024px) {
+  .wp-radio {
+    position: sticky;
+    top: calc(var(--navbar-height) + 12px);
+  }
+}
+
+/* ---------- below the fold ---------- */
+
+.wp-sec {
+  padding: 20px 0 28px;
 }
 
 /* featured artist */
@@ -482,7 +555,7 @@
   grid-template-columns: clamp(200px, 12.5vw, 300px) minmax(0, 1fr);
   background: var(--color-surface);
   border: 1px solid var(--wp-line);
-  border-top: 3px solid var(--color-accent);
+  border-top: 1px solid var(--wp-line);
 }
 
 .wp-artist__art {
@@ -551,7 +624,7 @@
   flex-direction: column;
   background: var(--color-surface);
   border: 1px solid var(--wp-line);
-  border-top: 3px solid #fff;
+  border-top: 1px solid var(--wp-line);
 }
 
 .wp-roster__head {
@@ -634,13 +707,10 @@
   color: var(--color-accent);
 }
 
+
 /* ---------- responsive ---------- */
 
 @media (max-width: 1100px) {
-  .wp-rotation {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .wp-spotlight {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -655,37 +725,34 @@
   }
 }
 
-@media (max-width: 960px) {
-  .wp-hero__title {
-    font-size: clamp(2em, 4vw + 1em, 2.75em);
-  }
-
-  .wp-hero__grid {
+/* editorial and radio stack: stories first, then the radio panel */
+@media (max-width: 1023px) {
+  .wp-layout {
     grid-template-columns: minmax(0, 1fr);
   }
-
-  .wp-hero__story-label {
-    display: inline-flex;
-  }
-
-  .wp-feature__media {
-    flex: 0 0 auto;
-    height: clamp(200px, 50vw, 300px);
-  }
-
 }
 
 @media (max-width: 760px) {
   .wp-stories {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .wp-hero-story {
+    aspect-ratio: 4 / 5;
+    max-height: none;
+  }
+
+  .wp-hero-story__excerpt {
+    -webkit-line-clamp: 3;
+  }
+
+  .wp-banner__wave {
+    width: 100%;
+    opacity: 0.22;
+  }
 }
 
 @media (max-width: 720px) {
-  .wp-rotation {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .wp-artist {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -706,41 +773,25 @@
 }
 
 @media (max-width: 640px) {
-  .wp-hero__grid {
-    padding-top: 16px;
-    padding-bottom: 24px;
-    gap: 18px;
+  .wp-home {
+    --wp-gap: 14px;
   }
 
-  .wp-hero__radio {
-    padding: 14px;
+  .wp-banner__inner {
+    gap: 12px;
+    min-height: 110px;
   }
 
-  .wp-sec {
-    padding: 20px 0;
-  }
-
-  .wp-sec__head {
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
+  .wp-banner__tagline {
+    font-size: 0.68em;
+    letter-spacing: 0.16em;
   }
 
   .wp-sec__rule {
     display: none;
   }
 
-  .wp-sec__action {
-    width: 100%;
-    order: 5;
-  }
-
-
-  .wp-hero__actions .wp-btn {
-    flex: 1 1 100%;
-  }
-
-  .wp-feature__foot {
-    flex-wrap: wrap;
+  .wp-sec__head {
+    justify-content: space-between;
   }
 }

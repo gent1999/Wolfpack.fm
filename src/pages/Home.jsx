@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import HomeHero from '../components/home/HomeHero.jsx';
+import WolfpackBanner from '../components/home/WolfpackBanner.jsx';
+import FeaturedStory from '../components/home/FeaturedStory.jsx';
 import LatestStories from '../components/home/LatestStories.jsx';
-import InRotation from '../components/home/InRotation.jsx';
+import RadioSidebar from '../components/home/RadioSidebar.jsx';
 import FeaturedArtist from '../components/home/FeaturedArtist.jsx';
 // Kept in the bundle on purpose: /artists still relies on some .artist-card
 // rules that originally shipped with the old homepage section.
@@ -38,9 +39,14 @@ function Home() {
 
   return (
     <main className="page-main wp-home" aria-label="Home">
-      <HomeHero story={featuredStory} storiesReady={articles.ready} />
-      <LatestStories stories={latestStories} />
-      <InRotation tracks={tracks.items.slice(0, 4)} />
+      <WolfpackBanner />
+      <div className="site-container wp-layout">
+        <div className="wp-layout__main">
+          <FeaturedStory story={featuredStory} />
+          <LatestStories stories={latestStories} />
+        </div>
+        <RadioSidebar tracks={tracks.items.slice(0, 4)} />
+      </div>
       <FeaturedArtist track={starredTrack} artists={artists.items} />
     </main>
   );

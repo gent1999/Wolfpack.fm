@@ -1,28 +1,10 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Mic2, Music2 } from 'lucide-react';
 import SectionHeader from './SectionHeader.jsx';
+import { useSpotifyArtwork } from '../../utils/spotify.js';
 
-// Cover art for the starred track comes from Spotify's public oEmbed endpoint
-// (radio tracks have no image field). If that fails, fall back to the roster
-// artist's photo when the track belongs to a Wolfpack artist, else an icon.
-function useSpotifyArtwork(trackId) {
-  const [art, setArt] = useState(null);
-  useEffect(() => {
-    if (!trackId) return undefined;
-    let alive = true;
-    const url = `https://open.spotify.com/oembed?url=${encodeURIComponent(`https://open.spotify.com/track/${trackId}`)}`;
-    fetch(url)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => alive && setArt(data?.thumbnail_url || null))
-      .catch(() => {});
-    return () => {
-      alive = false;
-    };
-  }, [trackId]);
-  return trackId ? art : null;
-}
-
+// Cover art comes from Spotify oEmbed (see utils/spotify.js). If that fails,
+// fall back to the roster artist photo when the track is by a Wolfpack artist.
 function matchRosterArtist(trackArtist, artists) {
   if (!trackArtist) return null;
   const names = trackArtist
@@ -44,7 +26,7 @@ function FeaturedArtist({ track, artists }) {
   return (
     <section className="wp-sec" aria-label="Featured Artist">
       <div className="site-container">
-        <SectionHeader eyebrow="Starred on Wolfpack Radio" title="Featured Artist" />
+        <SectionHeader title="Featured Artist" />
         <div className={track && roster.length ? 'wp-spotlight' : 'wp-spotlight wp-spotlight--single'}>
           {track && (
             <article className="wp-artist" data-testid="featured-artist">
@@ -58,7 +40,6 @@ function FeaturedArtist({ track, artists }) {
                 )}
               </div>
               <div className="wp-artist__body">
-                <span className="wp-tag">Featured Artist</span>
                 <h3 className="wp-artist__name">{track.artist}</h3>
                 <p className="wp-artist__track">&ldquo;{track.title}&rdquo;</p>
                 {track.blurb && <p className="wp-artist__blurb">{track.blurb}</p>}
